@@ -12,44 +12,44 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex items-center justify-center p-4">
-  <div class="w-full max-w-xl rounded-3xl bg-white border border-slate-200 shadow-lg p-6 sm:p-8 space-y-5">
-    <div class="flex items-center justify-between">
+  <main class="w-full max-w-xl rounded-3xl bg-white border border-slate-200 shadow-lg p-6 sm:p-8 space-y-5">
+    <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center text-white font-display font-bold text-lg">E</div>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-700 to-teal-700 flex items-center justify-center text-white font-display font-bold text-lg">E</div>
         <div>
-          <div class="font-display font-bold text-lg leading-none">Eupnea Accelerator</div>
-          <div class="text-xs text-teal-600 font-semibold mt-0.5">60-Second Participant Feedback &amp; Review Helper</div>
+          <h1 class="font-display font-bold text-lg leading-none">Eupnea Accelerator</h1>
+          <div class="text-xs text-teal-700 font-semibold mt-0.5">60-Second Participant Feedback &amp; Review Helper</div>
         </div>
       </div>
-      <a href="/" class="text-xs font-semibold text-slate-500 hover:text-slate-900">← Dashboard</a>
+      <a href="/" class="text-xs font-semibold text-slate-600 hover:text-slate-900">← Dashboard</a>
     </div>
 
-    <p class="text-xs text-slate-600 leading-relaxed">
+    <p class="text-xs text-slate-700 leading-relaxed">
       Thank you for participating in the Eupnea Accelerator Program! Share your concise reflection below — our system saves your quote as verified case proof and prepares a clean copy ready to post on Clutch, Trustpilot, or G2.
     </p>
 
     <div class="space-y-3 text-xs">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input id="af-name" placeholder="Your Name (e.g. Alex Morgan)" class="rounded-xl border border-slate-300 px-3.5 py-2.5" />
-        <input id="af-role" placeholder="Role (e.g. Co-Founder & CEO)" class="rounded-xl border border-slate-300 px-3.5 py-2.5" />
+        <input id="af-name" aria-label="Your Name" placeholder="Your Name (e.g. Alex Morgan)" class="rounded-xl border border-slate-300 px-3.5 py-2.5" />
+        <input id="af-role" aria-label="Your Role" placeholder="Role (e.g. Co-Founder & CEO)" class="rounded-xl border border-slate-300 px-3.5 py-2.5" />
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <input id="af-sector" placeholder="Industry (e.g. FinTech / AI)" class="rounded-xl border border-slate-300 px-3.5 py-2.5" />
-        <select id="af-platform" class="rounded-xl border border-slate-300 px-3 py-2.5">
+        <input id="af-sector" aria-label="Company Sector" placeholder="Industry (e.g. FinTech / AI)" class="rounded-xl border border-slate-300 px-3.5 py-2.5" />
+        <select id="af-platform" aria-label="Target Review Platform" class="rounded-xl border border-slate-300 px-3 py-2.5">
           <option value="Clutch.co">Clutch.co</option>
           <option value="Trustpilot">Trustpilot</option>
           <option value="G2">G2</option>
           <option value="F6S">F6S</option>
           <option value="Google Business Profile">Google</option>
         </select>
-        <select id="af-rating" class="rounded-xl border border-slate-300 px-3 py-2.5">
+        <select id="af-rating" aria-label="Program Rating" class="rounded-xl border border-slate-300 px-3 py-2.5">
           <option value="5.0">★★★★★ 5.0 / 5</option>
           <option value="4.5">★★★★☆ 4.5 / 5</option>
           <option value="4.0">★★★★☆ 4.0 / 5</option>
         </select>
       </div>
-      <textarea id="af-quote" rows="4" placeholder="How did the Eupnea Accelerator help your startup's UK positioning, GTM roadmap, UK incorporation, or investor readiness?" class="w-full rounded-xl border border-slate-300 p-3.5"></textarea>
-      <button type="button" onclick="submitAlumni(this)" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 text-white font-semibold text-xs cursor-pointer">
+      <textarea id="af-quote" aria-label="Feedback Quote" rows="4" placeholder="How did the Eupnea Accelerator help your startup's UK positioning, GTM roadmap, UK incorporation, or investor readiness?" class="w-full rounded-xl border border-slate-300 p-3.5"></textarea>
+      <button type="button" onclick="submitAlumni(this)" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-700 to-teal-700 hover:from-sky-600 hover:to-teal-600 text-white font-semibold text-xs cursor-pointer">
         Save Testimonial &amp; Prepare Platform Review Link
       </button>
     </div>
@@ -63,7 +63,7 @@
         <a href="https://www.trustpilot.com/" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold">Open Trustpilot ↗</a>
       </div>
     </div>
-  </div>
+  </main>
 
 <script>
 async function submitAlumni(btn) {

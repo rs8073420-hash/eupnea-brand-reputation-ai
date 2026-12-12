@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Path as ApiPath, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
@@ -331,7 +331,10 @@ def api_web_sweep(req: WebSweepRequest) -> Dict[str, Any]:
 
 
 @app.post("/api/web-mentions/{mention_id}/draft-reply")
-def api_draft_reply(mention_id: int, req: DraftReplyRequest) -> Dict[str, Any]:
+def api_draft_reply(
+    req: DraftReplyRequest,
+    mention_id: int = ApiPath(..., ge=1, le=2147483647),
+) -> Dict[str, Any]:
     try:
         return web_listener_agent.draft_engagement_reply(mention_id, req.tone)
     except ValueError as exc:
@@ -339,7 +342,10 @@ def api_draft_reply(mention_id: int, req: DraftReplyRequest) -> Dict[str, Any]:
 
 
 @app.patch("/api/web-mentions/{mention_id}")
-def api_update_mention(mention_id: int, req: MentionUpdateRequest) -> Dict[str, Any]:
+def api_update_mention(
+    req: MentionUpdateRequest,
+    mention_id: int = ApiPath(..., ge=1, le=2147483647),
+) -> Dict[str, Any]:
     db = db_store.get_db()
     try:
         row = db.query_one("SELECT * FROM web_mentions WHERE id = ?", (mention_id,))
@@ -407,7 +413,7 @@ def api_add_watchlist(req: WatchlistCreateRequest) -> Dict[str, Any]:
 
 
 @app.patch("/api/watchlist/{rule_id}/toggle")
-def api_toggle_watchlist(rule_id: int) -> Dict[str, Any]:
+def api_toggle_watchlist(rule_id: int = ApiPath(..., ge=1, le=2147483647)) -> Dict[str, Any]:
     db = db_store.get_db()
     try:
         row = db.query_one("SELECT * FROM watchlist_rules WHERE id = ?", (rule_id,))
@@ -422,7 +428,7 @@ def api_toggle_watchlist(rule_id: int) -> Dict[str, Any]:
 
 
 @app.delete("/api/watchlist/{rule_id}")
-def api_delete_watchlist(rule_id: int) -> Dict[str, Any]:
+def api_delete_watchlist(rule_id: int = ApiPath(..., ge=1, le=2147483647)) -> Dict[str, Any]:
     db = db_store.get_db()
     try:
         db.execute("DELETE FROM watchlist_rules WHERE id = ?", (rule_id,))
@@ -472,7 +478,7 @@ def api_add_review_platform(req: AddReviewPlatformRequest) -> Dict[str, Any]:
 
 
 @app.post("/api/reviews/items/{review_id}/enrich")
-def api_enrich_review(review_id: int) -> Dict[str, Any]:
+def api_enrich_review(review_id: int = ApiPath(..., ge=1, le=2147483647)) -> Dict[str, Any]:
     try:
         return reputation_reviews_agent.draft_review_response_and_case_study(review_id)
     except ValueError as exc:
@@ -508,7 +514,7 @@ def api_get_pr_platforms(
     cost_tier: str = Query(default="all"),
     category: str = Query(default="all"),
     status: str = Query(default="all"),
-    min_score: int = Query(default=0),
+    min_score: int = Query(default=0, ge=0, le=100),
     q: str = Query(default=""),
 ) -> Dict[str, Any]:
     db = db_store.get_db()
@@ -544,7 +550,7 @@ def api_get_pr_platforms(
 
 
 @app.post("/api/pr/platforms/{platform_id}/verify")
-def api_verify_pr_platform(platform_id: int) -> Dict[str, Any]:
+def api_verify_pr_platform(platform_id: int = ApiPath(..., ge=1, le=2147483647)) -> Dict[str, Any]:
     try:
         return pr_platforms_agent.verify_pr_platform_live(platform_id)
     except ValueError as exc:
@@ -587,7 +593,10 @@ def api_add_pr_platform(req: AddPrPlatformRequest) -> Dict[str, Any]:
 
 
 @app.post("/api/pr/platforms/{platform_id}/pitch")
-def api_generate_pr_pitch(platform_id: int, req: GeneratePitchRequest) -> Dict[str, Any]:
+def api_generate_pr_pitch(
+    req: GeneratePitchRequest,
+    platform_id: int = ApiPath(..., ge=1, le=2147483647),
+) -> Dict[str, Any]:
     try:
         return pr_platforms_agent.generate_pr_pitch(platform_id, req.campaign_angle.strip(), req.format_type)
     except ValueError as exc:
@@ -595,7 +604,10 @@ def api_generate_pr_pitch(platform_id: int, req: GeneratePitchRequest) -> Dict[s
 
 
 @app.patch("/api/pr/platforms/{platform_id}")
-def api_update_pr_platform(platform_id: int, req: PrUpdateRequest) -> Dict[str, Any]:
+def api_update_pr_platform(
+    req: PrUpdateRequest,
+    platform_id: int = ApiPath(..., ge=1, le=2147483647),
+) -> Dict[str, Any]:
     db = db_store.get_db()
     try:
         row = db.query_one("SELECT * FROM pr_platforms WHERE id = ?", (platform_id,))

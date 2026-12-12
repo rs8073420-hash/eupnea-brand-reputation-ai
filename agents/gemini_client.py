@@ -56,7 +56,7 @@ def call_gemini_hydrogen(
     prompt: str,
     system_instruction: Optional[str] = None,
     thinking_level: str = "low",
-    timeout: float = 16.0,
+    timeout: float = 12.0,
 ) -> Tuple[Optional[str], str]:
     """
     Calls Gemini 4 Hydrogen exclusively via Google v1beta/interactions.
@@ -90,15 +90,14 @@ def call_gemini_hydrogen(
                     last_status = "empty_output"
                 else:
                     last_status = f"http_{resp.status_code}"
-                    if resp.status_code in (429, 500, 502, 503) and attempt == 0:
+                    if resp.status_code in (500, 502, 503) and attempt == 0:
                         import time as _t
-                        _t.sleep(1.2)
+                        _t.sleep(0.6)
                         continue
                     break
         except Exception as exc:
             last_status = type(exc).__name__
-            if attempt == 0:
-                continue
+            break
     return None, f"deterministic_fallback ({last_status})"
 
 

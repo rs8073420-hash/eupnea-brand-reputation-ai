@@ -11,9 +11,10 @@ import json
 import re
 import time
 import urllib.parse
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Dict, List, Optional
+
+from defusedxml import ElementTree as ET
 
 import db_store
 from agents.framework_bridge import EupneaBrandMemory, ResilientProbeEngine
