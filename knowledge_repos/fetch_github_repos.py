@@ -1,5 +1,5 @@
-import urllib.request
 import re
+import httpx
 
 repos = [
     ("mmccaff/PlacesToPostYourStartup", "https://raw.githubusercontent.com/mmccaff/PlacesToPostYourStartup/master/README.md"),
@@ -11,10 +11,11 @@ repos = [
 def fetch_and_analyze():
     print("=== FETCHING TOP GITHUB STARTUP DIRECTORY REPOSITORIES ===")
     for name, url in repos:
+        if not url.startswith("https://"):
+            continue
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                content = resp.read().decode('utf-8', errors='ignore')
+            resp = httpx.get(url, headers={'User-Agent': 'EupneaLangGraphTrainer/1.0'}, timeout=10.0)
+            content = resp.text
                 links = re.findall(r'https?://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}[^\s\)\]\>]*', content)
                 domains = set()
                 for link in links:
