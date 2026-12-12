@@ -72,9 +72,16 @@
         <span>5. Free &amp; Low-Cost PR</span>
         <span id="badge-pr" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">36</span>
       </button>
+      <button type="button" onclick="switchRoom('fleet')" id="nav-fleet" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 cursor-pointer">
+        <span>6. 50-Agent Fleet</span>
+        <span id="badge-fleet" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">50</span>
+      </button>
     </nav>
 
     <div class="p-3.5 border-t border-slate-200 dark:border-slate-800 space-y-2 text-[11px]">
+      <div id="fleet-sidebar-pill" class="px-3 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-900 font-mono-code text-teal-800 dark:text-teal-200">
+        50-Agent Fleet: Initializing...
+      </div>
       <div id="engine-status-pill" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-mono-code text-slate-700 dark:text-slate-200">
         Engine: Loading...
       </div>
@@ -514,6 +521,63 @@
         </div>
       </section>
 
+      <!-- ============================================================ -->
+      <!-- ROOM 6: 50-AGENT BROWSER-USE & ORCHESTRATION FLEET -->
+      <!-- ============================================================ -->
+      <section id="room-fleet" class="room-panel hidden space-y-5">
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-lg font-bold">50-Agent Autonomous Browser-Use &amp; Orchestration Command</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">5 specialized divisions (10 agents each = 50 agents) with isolated <code>browser-use</code> profiles, explicit role briefs, and live execution telemetry.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="runFleetWave(this, true)" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">Run Selected Division</button>
+              <button type="button" onclick="runFleetWave(this, false)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-700 to-teal-700 hover:from-sky-600 hover:to-teal-600 text-white text-xs font-semibold shadow-sm cursor-pointer">Launch All 50 Agents Now</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">Fleet Size</div>
+              <div id="fl-total" class="font-display text-2xl font-bold mt-0.5">50</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">Active / Executed</div>
+              <div id="fl-active" class="font-display text-2xl font-bold text-teal-700 dark:text-teal-400 mt-0.5">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">Cumulative Jobs Done</div>
+              <div id="fl-tasks" class="font-display text-2xl font-bold text-sky-700 dark:text-sky-400 mt-0.5">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">Browser Profiles</div>
+              <div class="font-mono-code text-xs font-semibold mt-1.5">brand_agent_01 .. 50</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="fl-division-filter" aria-label="Filter 50-agent fleet by division" onchange="loadFleetAgents()" class="w-full sm:w-auto rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs">
+              <option value="all">All 5 Divisions (50 Agents)</option>
+              <option>Division 1: AI Visibility &amp; GEO</option>
+              <option>Division 2: Entity &amp; Knowledge Graph</option>
+              <option>Division 3: Web Listening &amp; Engagement</option>
+              <option>Division 4: Holistic Reviews (Beyond Clutch)</option>
+              <option>Division 5: Free &amp; Affordable PR</option>
+            </select>
+            <select id="fl-status-filter" aria-label="Filter 50-agent fleet by status" onchange="loadFleetAgents()" class="w-full sm:w-auto rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs">
+              <option value="all">All Statuses</option>
+              <option value="WORKING_OK">WORKING_OK</option>
+              <option value="RUNNING">RUNNING</option>
+              <option value="READY">READY</option>
+            </select>
+            <input type="text" id="fl-search-input" aria-label="Search 50-agent roster" oninput="loadFleetAgents()" placeholder="Search agent ID, role, target, or job..." class="w-full sm:w-64 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 text-xs" />
+          </div>
+
+          <div id="fleet-agents-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -603,6 +667,7 @@ const ROOM_TITLES = {
   'web-listening': 'Autonomous Web Listening & Engagement Swarm',
   'reviews': 'Holistic Reviews & Reputation Hub (Clutch & Beyond)',
   'pr-platforms': 'Free & Affordable PR Platforms & Pitch Studio',
+  'fleet': '50-Agent Browser-Use & Orchestration Command Center',
 };
 
 function switchRoom(room) {
@@ -620,6 +685,7 @@ function switchRoom(room) {
   if (room === 'web-listening') { loadMentions(); loadWatchlist(); }
   if (room === 'reviews') { loadReviewsHub(); }
   if (room === 'pr-platforms') { loadPrPlatforms(); }
+  if (room === 'fleet') { loadFleetAgents(); }
 }
 
 async function apiJson(url, opts = {}) {
@@ -654,6 +720,10 @@ async function loadOverview() {
     const modelText = data.gemini_configured ? 'Gemini 4 Hydrogen (Live)' : 'Deterministic Fallback';
     const storeText = data.storage?.engine === 'postgresql' ? 'PostgreSQL' : 'SQLite';
     document.getElementById('engine-status-pill').textContent = `${modelText} · ${storeText}`;
+
+    const fl = data.fleet || {};
+    document.getElementById('badge-fleet').textContent = `${fl.active_working ?? 0}/${fl.total_agents ?? 50}`;
+    document.getElementById('fleet-sidebar-pill').textContent = `50-Agent Fleet: ${fl.active_working ?? 0}/${fl.total_agents ?? 50} Working (${fl.total_tasks_completed ?? 0} runs)`;
 
     AUTO_MONITOR_STATE = !!data.auto_monitor_enabled;
     const tBtn = document.getElementById('ov-monitor-toggle');
@@ -1200,6 +1270,64 @@ async function savePrStatus(id, status) {
   showToast('PR status updated to ' + status);
   closeDrawer();
   await Promise.all([loadPrPlatforms(), loadOverview()]);
+}
+
+// --- ROOM 6: 50-AGENT FLEET ---
+async function loadFleetAgents() {
+  const division = document.getElementById('fl-division-filter').value;
+  const status = document.getElementById('fl-status-filter').value;
+  const q = document.getElementById('fl-search-input').value;
+  const params = new URLSearchParams({ division, status, q });
+  const data = await apiJson('/api/fleet/agents?' + params.toString());
+  document.getElementById('fl-total').textContent = data.total_agents ?? 50;
+  document.getElementById('fl-active').textContent = `${data.active_working ?? 0} / ${data.total_agents ?? 50}`;
+  document.getElementById('fl-tasks').textContent = data.total_tasks_completed ?? 0;
+
+  const grid = document.getElementById('fleet-agents-grid');
+  grid.innerHTML = (data.agents || []).map(a => {
+    const stCls = a.status === 'WORKING_OK' ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+      : (a.status === 'RUNNING' ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300');
+    return `
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-slate-900/50 space-y-2 text-xs">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 font-mono-code text-[10px] font-bold">${esc(a.agent_id)}</span>
+              <span class="font-display font-bold text-sm">${esc(a.codename)}</span>
+              <span class="px-2 py-0.5 rounded font-mono-code text-[10px] font-semibold ${stCls}">${esc(a.status)}</span>
+            </div>
+            <div class="text-[11px] font-semibold text-sky-700 dark:text-sky-300 mt-1">${esc(a.role_title)} · <span class="text-slate-600 dark:text-slate-400 font-normal">${esc(a.division)}</span></div>
+          </div>
+          <button type="button" onclick="runSingleAgent('${esc(a.agent_id)}', this)" class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-[11px] font-semibold shrink-0 cursor-pointer">Run Job</button>
+        </div>
+        <p class="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed"><b>Assigned Job:</b> ${esc(a.job_brief)}</p>
+        <div class="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1 text-[11px]">
+          <div><b>Target:</b> <span class="font-mono-code break-all">${esc(a.target_scope)}</span></div>
+          <div><b>Latest Action:</b> ${esc(a.last_action)}</div>
+          ${a.last_evidence ? `<div class="text-teal-700 dark:text-teal-300"><b>Live Evidence:</b> ${esc(a.last_evidence)}</div>` : ''}
+          <div class="text-[10px] text-slate-600 dark:text-slate-400 font-mono-code">Profile: ${esc(a.browser_profile)} · Runs: ${a.tasks_completed} · ${esc(a.engine_mode)}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function runSingleAgent(agentId, btn) {
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Running...';
+  try {
+    const res = await apiJson(`/api/fleet/agents/${agentId}/run`, { method: 'POST' });
+    showToast(`${agentId} (${res.codename}): ${res.last_action}`);
+    await Promise.all([loadFleetAgents(), loadOverview()]);
+  } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+async function runFleetWave(btn, divisionOnly) {
+  const division = divisionOnly ? document.getElementById('fl-division-filter').value : 'all';
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Orchestrating Agents...';
+  try {
+    const res = await apiJson('/api/fleet/run', { method: 'POST', body: JSON.stringify({ division }) });
+    showToast(res.summary);
+    await Promise.all([loadFleetAgents(), loadOverview()]);
+  } finally { btn.disabled = false; btn.textContent = orig; }
 }
 
 loadOverview();

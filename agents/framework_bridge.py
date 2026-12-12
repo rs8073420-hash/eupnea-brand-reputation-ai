@@ -111,7 +111,10 @@ class ResilientProbeEngine:
         last_err = ""
         for attempt_url in candidates[:max_retries + 1]:
             try:
-                with httpx.Client(timeout=timeout, follow_redirects=True, headers=self.DEFAULT_HEADERS) as client:
+                hdrs = dict(self.DEFAULT_HEADERS)
+                if "wikidata.org" in attempt_url or "wikipedia.org" in attempt_url:
+                    hdrs["User-Agent"] = "EupneaBrandMonitor/1.0 (https://eupnea.co.uk; clientservices@eupnea.co.uk)"
+                with httpx.Client(timeout=timeout, follow_redirects=True, headers=hdrs) as client:
                     resp = client.get(attempt_url)
                     return {
                         "ok": resp.status_code < 400,

@@ -40,6 +40,7 @@ def run_schemathesis_fuzzing():
         "/api/web-mentions/sweep",
         "/api/reviews/platforms/probe",
         "/api/pr/platforms/discover",
+        "/api/fleet/run",
     }
     failures = []
     tested_ops = 0
@@ -50,7 +51,7 @@ def run_schemathesis_fuzzing():
         p = op.path
         if p in skip_external or (
             m == "POST"
-            and any(x in p for x in ["/verify", "/pitch", "/draft-reply", "/enrich", "/capture-campaign", "/pr/platforms", "/reviews/platforms", "/alumni-feedback"])
+            and any(x in p for x in ["/verify", "/pitch", "/draft-reply", "/enrich", "/capture-campaign", "/pr/platforms", "/reviews/platforms", "/alumni-feedback", "/fleet/agents/"])
         ):
             continue
 
@@ -165,7 +166,7 @@ def run_playwright_and_axe_qa(base_url: str, label: str):
                 issues.append(f"[{label}][{vp_name}] Horizontal overflow on /: scrollWidth={sw} > innerWidth={iw}")
 
             # Check every room for horizontal overflow & runtime errors
-            for room in ("ai-visibility", "web-listening", "reviews", "pr-platforms", "overview"):
+            for room in ("ai-visibility", "web-listening", "reviews", "pr-platforms", "fleet", "overview"):
                 page.click(f"#nav-{room}")
                 page.wait_for_timeout(500)
                 ov_room = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")

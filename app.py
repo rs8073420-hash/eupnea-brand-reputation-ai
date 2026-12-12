@@ -23,6 +23,7 @@ import db_store
 import seed_data
 from agents import (
     ai_visibility_agent,
+    fleet_50_orchestrator,
     framework_bridge,
     gemini_client,
     pr_platforms_agent,
@@ -59,12 +60,14 @@ async def add_no_cache_api_headers(request: Request, call_next):
 def _bootstrap() -> None:
     db_store.init_schema()
     seed_data.seed_verified_baseline()
+    fleet_50_orchestrator.ensure_50_agents_seeded()
 
 
 @app.on_event("startup")
 def on_startup() -> None:
     _bootstrap()
     scheduler_agent.start_background_monitor()
+    fleet_50_orchestrator.start_50_agent_background_orchestrator()
 
 
 _bootstrap()
@@ -162,6 +165,10 @@ class PrUpdateRequest(BaseModel):
     generated_pitch: Optional[str] = None
 
 
+class FleetRunRequest(BaseModel):
+    division: str = "all"
+
+
 # --- Pages & Health ---
 @app.get("/", response_class=HTMLResponse)
 def dashboard_page(request: Request) -> HTMLResponse:
@@ -190,8 +197,15 @@ def health_check() -> Dict[str, Any]:
 @app.get("/api/overview")
 def api_overview() -> Dict[str, Any]:
     metrics = scheduler_agent.compute_holistic_reputation_metrics()
+    fleet_meta = fleet_50_orchestrator.list_50_agents()
     return {
         **metrics,
+        "fleet": {
+            "total_agents": fleet_meta["total_agents"],
+            "active_working": fleet_meta["active_working"],
+            "total_tasks_completed": fleet_meta["total_tasks_completed"],
+            "wave_running": fleet_meta["wave_running"],
+        },
         "brand_profile": seed_data.EUPNEA_CANONICAL_PROFILE,
         "gemini_configured": gemini_client.is_gemini_configured(),
         "storage": db_store.get_storage_info(),
@@ -651,3 +665,28 @@ def api_export_pr_csv() -> Response:
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": 'attachment; filename="eupnea_free_affordable_pr_platforms.csv"'},
     )
+
+
+# --- Room 6: 50-Agent Browser-Use & Orchestration Fleet ---
+@app.get("/api/fleet/agents")
+def api_get_fleet_agents(
+    division: str = Query(default="all"),
+    status: str = Query(default="all"),
+    q: str = Query(default=""),
+) -> Dict[str, Any]:
+    return fleet_50_orchestrator.list_50_agents(division=division, status=status, q=q)
+
+
+@app.post("/api/fleet/run")
+def api_run_fleet_wave(req: FleetRunRequest) -> Dict[str, Any]:
+    return fleet_50_orchestrator.run_50_agent_wave(division=req.division, trigger_type="manual")
+
+
+@app.post("/api/fleet/agents/{agent_id}/run")
+def api_run_single_agent(
+    agent_id: str = ApiPath(..., pattern=r"^AG-\d{2}$"),
+) -> Dict[str, Any]:
+    try:
+        return fleet_50_orchestrator.run_single_agent(agent_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))

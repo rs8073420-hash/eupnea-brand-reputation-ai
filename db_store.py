@@ -275,6 +275,25 @@ def init_schema() -> None:
             updated_at TEXT NOT NULL
         )
         """,
+        f"""
+        CREATE TABLE IF NOT EXISTS orchestration_agents (
+            agent_id TEXT PRIMARY KEY,
+            codename TEXT NOT NULL,
+            division TEXT NOT NULL,
+            role_title TEXT NOT NULL,
+            job_brief TEXT NOT NULL,
+            target_scope TEXT NOT NULL,
+            browser_profile TEXT NOT NULL,
+            engine_mode TEXT DEFAULT 'browser-use + HTTP',
+            status TEXT DEFAULT 'READY',
+            tasks_completed INTEGER DEFAULT 0,
+            findings_count INTEGER DEFAULT 0,
+            last_action TEXT DEFAULT '',
+            last_evidence TEXT DEFAULT '',
+            duration_ms INTEGER DEFAULT 0,
+            last_run_at TEXT DEFAULT ''
+        )
+        """,
     ]
     try:
         for stmt in statements:
