@@ -41,6 +41,7 @@ def run_schemathesis_fuzzing():
         "/api/reviews/platforms/probe",
         "/api/pr/platforms/discover",
         "/api/fleet/run",
+        "/api/fleet/train-optimize",
     }
     failures = []
     tested_ops = 0
@@ -197,7 +198,7 @@ def run_playwright_and_axe_qa(base_url: str, label: str):
                 # Exercise Room 2 asset tabs & presets
                 page.click("#nav-ai-visibility")
                 page.wait_for_timeout(500)
-                for tab in ("schema_jsonld", "robots_txt", "wikidata_brief", "llms_txt"):
+                for tab in ("llms_full_txt", "schema_jsonld", "robots_txt", "wikidata_brief", "webmcp_actions_json", "llms_txt"):
                     page.click(f"#asset-tab-{tab}")
                     page.wait_for_timeout(150)
                     txt = page.locator("#geo-asset-viewer").inner_text()

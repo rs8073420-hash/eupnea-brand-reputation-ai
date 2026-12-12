@@ -26,6 +26,7 @@ from agents import (
     fleet_50_orchestrator,
     framework_bridge,
     gemini_client,
+    langgraph_trainer_optimizer,
     pr_platforms_agent,
     reputation_reviews_agent,
     scheduler_agent,
@@ -169,6 +170,10 @@ class FleetRunRequest(BaseModel):
     division: str = "all"
 
 
+class TrainOptimizeRequest(BaseModel):
+    max_iterations: int = Field(default=2, ge=1, le=5)
+
+
 # --- Pages & Health ---
 @app.get("/", response_class=HTMLResponse)
 def dashboard_page(request: Request) -> HTMLResponse:
@@ -288,9 +293,11 @@ def api_download_geo_asset(asset_type: str, domain: str = Query(default="https:/
     assets = ai_visibility_agent.generate_geo_asset_bundle(domain)
     mapping = {
         "llms": (assets["llms_txt"], "text/plain; charset=utf-8", "llms.txt"),
+        "llms-full": (assets["llms_full_txt"], "text/plain; charset=utf-8", "llms-full.txt"),
         "schema": (assets["schema_jsonld"], "application/json; charset=utf-8", "eupnea-schema.json"),
         "robots": (assets["robots_txt"], "text/plain; charset=utf-8", "robots.txt"),
         "wikidata": (assets["wikidata_brief"], "text/plain; charset=utf-8", "wikidata-eupnea.txt"),
+        "webmcp": (assets["webmcp_actions_json"], "application/json; charset=utf-8", "webmcp-actions.json"),
     }
     if asset_type not in mapping:
         raise HTTPException(status_code=404, detail="Unknown asset type")
@@ -690,3 +697,13 @@ def api_run_single_agent(
         return fleet_50_orchestrator.run_single_agent(agent_id)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.get("/api/fleet/training-status")
+def api_get_training_status() -> Dict[str, Any]:
+    return langgraph_trainer_optimizer.get_latest_training_status()
+
+
+@app.post("/api/fleet/train-optimize")
+def api_train_optimize_fleet(req: TrainOptimizeRequest) -> Dict[str, Any]:
+    return langgraph_trainer_optimizer.run_langgraph_training_and_optimization(max_iterations=req.max_iterations)

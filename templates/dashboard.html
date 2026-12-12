@@ -306,9 +306,11 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="switchGeoAssetTab('llms_txt')" id="asset-tab-llms_txt" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 text-xs font-semibold cursor-pointer">llms.txt</button>
+              <button type="button" onclick="switchGeoAssetTab('llms_full_txt')" id="asset-tab-llms_full_txt" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">llms-full.txt</button>
               <button type="button" onclick="switchGeoAssetTab('schema_jsonld')" id="asset-tab-schema_jsonld" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Schema.org JSON-LD</button>
               <button type="button" onclick="switchGeoAssetTab('robots_txt')" id="asset-tab-robots_txt" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">robots.txt</button>
-              <button type="button" onclick="switchGeoAssetTab('wikidata_brief')" id="asset-tab-wikidata_brief" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Wikidata Entity Spec</button>
+              <button type="button" onclick="switchGeoAssetTab('wikidata_brief')" id="asset-tab-wikidata_brief" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Wikidata Spec</button>
+              <button type="button" onclick="switchGeoAssetTab('webmcp_actions_json')" id="asset-tab-webmcp_actions_json" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">WebMCP Actions</button>
               <button type="button" onclick="copyCurrentGeoAsset()" class="px-3 py-1.5 rounded-lg border border-sky-300 dark:border-sky-700 text-sky-700 dark:text-sky-300 text-xs font-semibold cursor-pointer">Copy</button>
               <a id="download-geo-asset-link" href="/api/ai-visibility/download/llms" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-semibold">Download</a>
             </div>
@@ -525,6 +527,39 @@
       <!-- ROOM 6: 50-AGENT BROWSER-USE & ORCHESTRATION FLEET -->
       <!-- ============================================================ -->
       <section id="room-fleet" class="room-panel hidden space-y-5">
+        <!-- LangGraph + LangChain + GitHub Repo Training & Optimizer Card -->
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono-code text-[10px] uppercase tracking-wider text-teal-700 dark:text-teal-400">LangGraph StateGraph + LangChain Core LCEL + Workspace GitHub Repos</div>
+              <h2 class="font-display text-lg font-bold">Agent Training &amp; Cyclic Self-Optimization Studio</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Trains all 50 agents on <code>agency-agents</code> (AEO, Citation, WebMCP, PR), <code>CLONED_REPOS_REGISTRY.md</code>, and 4 GitHub startup directory repos.</p>
+            </div>
+            <button type="button" onclick="runLangGraphTrain(this)" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold shadow-sm cursor-pointer">
+              Train &amp; Optimize Fleet (LangGraph)
+            </button>
+          </div>
+          <div id="lg-train-summary" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">Baseline Fitness</div>
+              <div id="lg-baseline" class="font-display text-2xl font-bold mt-0.5">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">Optimized Fitness</div>
+              <div id="lg-optimized" class="font-display text-2xl font-bold text-teal-700 dark:text-teal-400 mt-0.5">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">Agents Calibrated</div>
+              <div id="lg-agents-cal" class="font-display text-2xl font-bold text-sky-700 dark:text-sky-400 mt-0.5">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">GitHub PR Portals Added</div>
+              <div id="lg-gh-pr" class="font-display text-2xl font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">--</div>
+            </div>
+          </div>
+          <div id="lg-trace-box" class="hidden p-3.5 rounded-xl bg-slate-950 text-slate-100 font-mono-code text-[11px] leading-relaxed space-y-1 max-h-48 overflow-y-auto scroll-thin"></div>
+        </div>
+
         <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -685,7 +720,7 @@ function switchRoom(room) {
   if (room === 'web-listening') { loadMentions(); loadWatchlist(); }
   if (room === 'reviews') { loadReviewsHub(); }
   if (room === 'pr-platforms') { loadPrPlatforms(); }
-  if (room === 'fleet') { loadFleetAgents(); }
+  if (room === 'fleet') { loadFleetAgents(); loadTrainingStatus(); }
 }
 
 async function apiJson(url, opts = {}) {
@@ -879,7 +914,7 @@ function switchGeoAssetTab(tab) {
   CURRENT_ASSET_TAB = tab;
   document.querySelectorAll('.asset-tab').forEach(b => b.className = 'asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer');
   document.getElementById('asset-tab-' + tab).className = 'asset-tab px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 text-xs font-semibold cursor-pointer';
-  const dlMap = { llms_txt: 'llms', schema_jsonld: 'schema', robots_txt: 'robots', wikidata_brief: 'wikidata' };
+  const dlMap = { llms_txt: 'llms', llms_full_txt: 'llms-full', schema_jsonld: 'schema', robots_txt: 'robots', wikidata_brief: 'wikidata', webmcp_actions_json: 'webmcp' };
   document.getElementById('download-geo-asset-link').href = '/api/ai-visibility/download/' + dlMap[tab];
   renderCurrentGeoAsset();
 }
@@ -1327,6 +1362,32 @@ async function runFleetWave(btn, divisionOnly) {
     const res = await apiJson('/api/fleet/run', { method: 'POST', body: JSON.stringify({ division }) });
     showToast(res.summary);
     await Promise.all([loadFleetAgents(), loadOverview()]);
+  } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+async function loadTrainingStatus() {
+  try {
+    const data = await apiJson('/api/fleet/training-status');
+    const lat = data.latest;
+    if (!lat) return;
+    document.getElementById('lg-baseline').textContent = lat.baseline_score + '%';
+    document.getElementById('lg-optimized').textContent = lat.optimized_score + '%';
+    document.getElementById('lg-agents-cal').textContent = lat.agents_optimized + '/50';
+    document.getElementById('lg-gh-pr').textContent = '+' + lat.new_github_pr_added;
+    const tb = document.getElementById('lg-trace-box');
+    if (lat.trace_log && lat.trace_log.length) {
+      tb.innerHTML = lat.trace_log.map(line => `<div>${esc(line)}</div>`).join('');
+      tb.classList.remove('hidden');
+    }
+  } catch (e) { console.error(e); }
+}
+
+async function runLangGraphTrain(btn) {
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Training via LangGraph...';
+  try {
+    const res = await apiJson('/api/fleet/train-optimize', { method: 'POST', body: JSON.stringify({ max_iterations: 2 }) });
+    showToast(`LangGraph Converged: ${res.baseline_score}% → ${res.optimized_score}% (+${res.new_github_pr_added} GitHub PR portals)`);
+    await Promise.all([loadTrainingStatus(), loadFleetAgents(), loadOverview()]);
   } finally { btn.disabled = false; btn.textContent = orig; }
 }
 

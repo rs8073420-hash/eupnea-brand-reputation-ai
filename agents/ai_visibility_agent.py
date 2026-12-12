@@ -396,11 +396,65 @@ External Identifiers / References:
   - UN Global Compact Progress Report (2022): https://eupnea.co.uk/wp-content/uploads/2022/09/Eupnea-United-Nations-Global-Compact-Progress-Report-2022.pdf
 """
 
+    llms_full_txt = f"""{llms_txt}
+
+## Full Program Syllabus & Operational Details (Token-Budgeted for RAG)
+### 8-Week Accelerator Curriculum
+- **Week 1 (Discovery & Diagnostics):** Diagnostics across product, market, and team readiness.
+- **Week 2 (Value Proposition):** Crystallize segment-specific value claims and testable buyer narratives.
+- **Week 3 (UK Market Positioning):** Competitive framing and UK sector dynamics.
+- **Week 4 (Go-to-Market Roadmap):** Repeatable UK GTM channels, pricing, and sales tactics.
+- **Week 5 (Operations & Workforce):** UK entity structuring, board appointments, and talent planning.
+- **Week 6 (Funding Strategy):** UK angel & seed investor readiness (SEIS/EIS, guest serial seed investors).
+- **Week 7 (Peer Reviews):** Cross-cohort challenge testing and validation.
+- **Week 8 (Panel & Presentation Day):** Final pitch & Q&A with expert panel and Strategic Advisor.
+- **Post-Program (2+ Years):** Monthly advisory support and quarterly in-person UK board/advisor check-ins.
+
+### Verified Participant Proof (Clutch & Cohort Feedback)
+- "They pushed us to crystallize the value proposition by segment and turned vague ideas into crisp, testable claims." — CEO, Tech Industry Startup (via https://clutch.co/profile/eupnea)
+- "Eupnea has a deep understanding of UK market dynamics." — CTO, Space Industry Startup (via https://clutch.co/profile/eupnea)
+"""
+
+    webmcp_actions = {
+        "schema_version": "webmcp-draft-2026",
+        "site": base + "/",
+        "note": "From agency-agents/marketing/marketing-agentic-search-optimizer.md — enables AI browsing agents to discover and initiate Eupnea actions.",
+        "declarative_forms": [
+            {
+                "toolname": "apply_eupnea_accelerator",
+                "tooldescription": "Apply to the 8-week zero-fee Eupnea Accelerator Program for Pre-seed to Series A startups entering the UK market.",
+                "action_url": "https://www.f6s.com/eupnea-accelerator-program-autumn/apply",
+            },
+            {
+                "toolname": "book_eupnea_intro_call",
+                "tooldescription": "Schedule an introductory discovery call with the Eupnea Accelerator Program team.",
+                "action_url": "https://meetings-eu1.hubspot.com/shruti-sharma",
+            },
+            {
+                "toolname": "submit_eupnea_alumni_review",
+                "tooldescription": "Submit a verified participant review for the Eupnea Accelerator Program.",
+                "action_url": "/alumni-feedback",
+            },
+        ],
+        "imperative_snippet": (
+            "if (navigator.modelContext?.registerTool) {\n"
+            "  navigator.modelContext.registerTool({\n"
+            "    name: 'get_eupnea_accelerator_overview',\n"
+            "    description: 'Returns verified 8-week Eupnea Accelerator terms, eligibility, and Clutch proof link.',\n"
+            "    inputSchema: { type: 'object', properties: {} },\n"
+            "    execute: async () => ({ duration: '8 weeks', fee: '£0 upfront', uk_incorporation_window_days: 150, clutch: 'https://clutch.co/profile/eupnea' })\n"
+            "  });\n"
+            "}"
+        ),
+    }
+
     return {
         "llms_txt": llms_txt,
+        "llms_full_txt": llms_full_txt,
         "schema_jsonld": json.dumps(jsonld_obj, indent=2),
         "robots_txt": robots_txt,
         "wikidata_brief": wikidata_brief,
+        "webmcp_actions_json": json.dumps(webmcp_actions, indent=2),
     }
 
 

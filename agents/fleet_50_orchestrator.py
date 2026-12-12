@@ -915,6 +915,13 @@ def start_50_agent_background_orchestrator() -> None:
 
     def _runner() -> None:
         try:
+            from agents import langgraph_trainer_optimizer
+            tr_status = langgraph_trainer_optimizer.get_latest_training_status()
+            if not tr_status.get("latest"):
+                langgraph_trainer_optimizer.run_langgraph_training_and_optimization(max_iterations=2)
+        except Exception:
+            pass
+        try:
             db = db_store.get_db()
             try:
                 done = int((db.query_one("SELECT COUNT(*) AS c FROM orchestration_agents WHERE tasks_completed > 0") or {}).get("c") or 0)

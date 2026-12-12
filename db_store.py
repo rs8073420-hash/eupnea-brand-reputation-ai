@@ -294,6 +294,21 @@ def init_schema() -> None:
             last_run_at TEXT DEFAULT ''
         )
         """,
+        f"""
+        CREATE TABLE IF NOT EXISTS training_optimization_runs (
+            id {pk},
+            engine_stack TEXT NOT NULL,
+            github_sources_json TEXT DEFAULT '[]',
+            iterations_executed INTEGER DEFAULT 1,
+            baseline_score REAL DEFAULT 0.0,
+            optimized_score REAL DEFAULT 0.0,
+            agents_optimized INTEGER DEFAULT 50,
+            new_github_pr_added INTEGER DEFAULT 0,
+            division_metrics_json TEXT DEFAULT '{{}}',
+            trace_log_json TEXT DEFAULT '[]',
+            created_at TEXT NOT NULL
+        )
+        """,
     ]
     try:
         for stmt in statements:
