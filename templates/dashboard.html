@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eupnea — AI Visibility, Web Listening & Brand Reputation Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap');
+    body { font-family: 'DM Sans', system-ui, sans-serif; }
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .glass-card { transition: border-color 0.2s ease, transform 0.15s ease; }
+    .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.4); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-slate-100 min-h-screen flex flex-col lg:flex-row transition-colors duration-200">
+
+  <!-- LEFT NAVIGATION RAIL -->
+  <aside class="w-full lg:w-72 shrink-0 bg-white dark:bg-[#0D1424] border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center text-white font-display font-bold text-lg shadow-sm">E</div>
+          <div>
+            <div class="font-display text-lg font-bold tracking-tight leading-none">Eupnea</div>
+            <div class="font-mono-code text-[10px] uppercase tracking-wider text-teal-600 dark:text-teal-400 mt-0.5">Brand &amp; GEO AI Suite</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleTheme()" title="Toggle Light/Dark Theme" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <span id="theme-icon">Dark</span>
+        </button>
+      </div>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 leading-snug">
+        Holistic AI Perception, Web Listening, Review Diversification &amp; Free/Affordable PR Intelligence
+      </p>
+    </div>
+
+    <nav class="p-3 space-y-1.5 flex-1 text-[13px] font-medium">
+      <button type="button" onclick="switchRoom('overview')" id="nav-overview" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 font-semibold cursor-pointer">
+        <span>1. Executive Overview</span>
+        <span id="nav-score-pill" class="font-mono-code text-[11px] px-2 py-0.5 rounded-md bg-white/15">--/100</span>
+      </button>
+      <button type="button" onclick="switchRoom('ai-visibility')" id="nav-ai-visibility" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 cursor-pointer">
+        <span>2. AI Visibility &amp; GEO Lab</span>
+        <span id="badge-probes" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">0</span>
+      </button>
+      <button type="button" onclick="switchRoom('web-listening')" id="nav-web-listening" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 cursor-pointer">
+        <span>3. Web Listening &amp; Replies</span>
+        <span id="badge-mentions" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">0</span>
+      </button>
+      <button type="button" onclick="switchRoom('reviews')" id="nav-reviews" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 cursor-pointer">
+        <span>4. Holistic Reviews Hub</span>
+        <span id="badge-reviews" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">10</span>
+      </button>
+      <button type="button" onclick="switchRoom('pr-platforms')" id="nav-pr-platforms" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 cursor-pointer">
+        <span>5. Free &amp; Low-Cost PR</span>
+        <span id="badge-pr" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">36</span>
+      </button>
+    </nav>
+
+    <div class="p-3.5 border-t border-slate-200 dark:border-slate-800 space-y-2 text-[11px]">
+      <div id="engine-status-pill" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-mono-code text-slate-700 dark:text-slate-200">
+        Engine: Loading...
+      </div>
+      <div class="px-3 py-2 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 text-sky-900 dark:text-sky-200 leading-snug">
+        <strong>Alumni Intake Page:</strong>
+        <a href="/alumni-feedback" target="_blank" class="underline font-semibold ml-1">/alumni-feedback</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- TOP BAR -->
+    <header class="bg-white/90 dark:bg-[#0D1424]/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-5 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+      <div>
+        <div class="text-xs font-mono-code uppercase tracking-wider text-slate-400">Separate Project · Brand &amp; Accelerator Reputation</div>
+        <h1 id="room-heading" class="font-display text-lg sm:text-xl font-bold tracking-tight">Executive Overview — Holistic Brand Reputation</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="toast-banner" class="hidden px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-medium shadow-sm"></div>
+        <button type="button" onclick="runFullSweep(this)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 text-white text-xs font-semibold shadow-sm cursor-pointer">
+          Run Full Autonomous Sweep
+        </button>
+      </div>
+    </header>
+
+    <main class="p-4 sm:p-6 space-y-6 flex-1">
+
+      <!-- ============================================================ -->
+      <!-- ROOM 1: EXECUTIVE OVERVIEW -->
+      <!-- ============================================================ -->
+      <section id="room-overview" class="room-panel space-y-6">
+        <!-- Hero Score & 4 Pillars -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-4 rounded-2xl bg-gradient-to-br from-slate-900 via-[#0F172A] to-sky-950 text-white p-6 border border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-[11px] uppercase tracking-wider text-sky-300">Holistic Reputation Index</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 font-mono-code text-[10px] text-teal-300">LIVE TELEMETRY</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span id="ov-holistic-score" class="font-display text-5xl font-extrabold text-white">--</span>
+                <span class="text-slate-400 font-mono-code text-lg">/ 100</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                Composite score measuring AI narrative accuracy, open-web sentiment &amp; disambiguation, review diversification beyond Clutch, and free/low-cost PR authority.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-slate-300">Auto-Monitor Loop</span>
+              <div class="flex items-center gap-2">
+                <select id="ov-monitor-interval" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white">
+                  <option value="60">Every 1h</option>
+                  <option value="360" selected>Every 6h</option>
+                  <option value="1440">Daily</option>
+                </select>
+                <button type="button" id="ov-monitor-toggle" onclick="toggleAutoMonitor()" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 font-mono-code text-[11px] cursor-pointer">
+                  OFF
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="xl:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">1. AI Visibility &amp; GEO Score</span>
+                <span id="pillar-ai" class="font-display text-2xl font-bold text-sky-600 dark:text-sky-400">--</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 mt-3 overflow-hidden">
+                <div id="bar-ai" class="h-full bg-sky-500 rounded-full" style="width:0%"></div>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5">
+                Measures how ChatGPT, Gemini &amp; AI search describe Eupnea vs medical/Linux collisions and consulting stereotypes.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">2. Web Listening &amp; Engagement</span>
+                <span id="pillar-web" class="font-display text-2xl font-bold text-teal-600 dark:text-teal-400">--</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 mt-3 overflow-hidden">
+                <div id="bar-web" class="h-full bg-teal-500 rounded-full" style="width:0%"></div>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5">
+                <span id="ov-web-stats">--</span> real brand mentions &amp; founder engagement opportunities vs filtered homonym noise.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">3. Review Ecosystem (Beyond Clutch)</span>
+                <span id="pillar-reviews" class="font-display text-2xl font-bold text-amber-600 dark:text-amber-400">--</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 mt-3 overflow-hidden">
+                <div id="bar-reviews" class="h-full bg-amber-500 rounded-full" style="width:0%"></div>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5">
+                Tracks Clutch (~4.3/5 anchor) plus F6S, G2, Trustpilot, GoodFirms, Crunchbase &amp; Google Business Profile.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">4. Free &amp; Affordable PR Authority</span>
+                <span id="pillar-pr" class="font-display text-2xl font-bold text-emerald-600 dark:text-emerald-400">--</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 mt-3 overflow-hidden">
+                <div id="bar-pr" class="h-full bg-emerald-500 rounded-full" style="width:0%"></div>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5">
+                <span id="ov-pr-stats">--</span> verified PR outlets, journalist quote wires, podcasts &amp; high-DA free publishing hubs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Diagnostic Findings Banner -->
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-display text-lg font-bold">Live Diagnostic Findings: How AI Tools Currently Describe Eupnea &amp; Why</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Verified directly against `eupnea.co.uk`, `eupnea-redesign.vercel.app`, live Gemini 4 Hydrogen probes, Google News, Hacker News &amp; Clutch.</p>
+            </div>
+            <button type="button" onclick="switchRoom('ai-visibility')" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-semibold cursor-pointer">
+              Open GEO Fix Studio →
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
+              <div class="font-mono-code text-[10px] font-semibold uppercase text-rose-700 dark:text-rose-300">1. Medical &amp; Tech Homonym Collision</div>
+              <p class="mt-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">Unbranded queries for <strong>"Eupnea"</strong> return <em>"normal quiet breathing"</em> in LLMs and <em>"Eupnea Linux Chromebook OS"</em> across 20 Hacker News threads.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+              <div class="font-mono-code text-[10px] font-semibold uppercase text-amber-700 dark:text-amber-300">2. Consulting-Only Misclassification</div>
+              <p class="mt-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">Web-grounded AI search explicitly states Eupnea operates <em>"primarily as a consulting firm rather than a traditional startup accelerator"</em> and calls Accelerator reviews sparse.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900">
+              <div class="font-mono-code text-[10px] font-semibold uppercase text-sky-700 dark:text-sky-300">3. Technical GEO Blindspots</div>
+              <p class="mt-1.5 text-slate-700 dark:text-slate-300 leading-relaxed"><code>eupnea.co.uk/accelerator/</code> returns <strong>HTTP 404</strong>; <code>/llms.txt</code> leads with 2020 COVID posts (0 Accelerator/Clutch lines); Schema lacks <code>sameAs</code> &amp; Program markup.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+              <div class="font-mono-code text-[10px] font-semibold uppercase text-emerald-700 dark:text-emerald-300">4. Zero Google News PR Footprint</div>
+              <p class="mt-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">Live Google News RSS returned <strong>0 articles</strong> for Eupnea Accelerator, starving RAG/AI engines of high-DA press citations beyond OneValley &amp; Clutch.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Autonomous Runs -->
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display text-base font-bold">Recent Autonomous Agent Executions</h2>
+            <span class="font-mono-code text-[11px] text-slate-400">SQL-Persisted Audit Log</span>
+          </div>
+          <div id="ov-runs-list" class="space-y-2 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- ROOM 2: AI VISIBILITY & GEO LAB -->
+      <!-- ============================================================ -->
+      <section id="room-ai-visibility" class="room-panel hidden space-y-6">
+        <!-- Live AI Probe Runner -->
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-lg font-bold">Live AI Perception Simulator (Gemini 4 Hydrogen + Web RAG)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Test exactly how AI assistants describe Eupnea and the Eupnea Accelerator across buyer &amp; founder queries.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setProbePreset('What is Eupnea?', 'Unbranded Entity Disambiguation', false)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-[11px] font-medium cursor-pointer">Preset: Unbranded "Eupnea"</button>
+              <button type="button" onclick="setProbePreset('Tell me about the Eupnea Accelerator program (eupnea.co.uk) and Clutch reviews', 'Branded Accelerator Recall', true)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-[11px] font-medium cursor-pointer">Preset: Accelerator + Clutch (Grounded)</button>
+              <button type="button" onclick="setProbePreset('Best zero-fee UK market-entry accelerators for international startups', 'Category Discovery', true)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-[11px] font-medium cursor-pointer">Preset: Category Share-of-Voice</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+            <input type="text" id="probe-prompt-input" value="Tell me about the Eupnea Accelerator program and how founders review it" class="lg:col-span-6 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2.5 text-xs focus:outline-none focus:border-sky-500" />
+            <select id="probe-category-input" class="lg:col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-xs">
+              <option>Brand Narrative</option>
+              <option>Unbranded Entity Disambiguation</option>
+              <option>Branded Accelerator Recall</option>
+              <option>Category Discovery</option>
+              <option>External Review Perception</option>
+            </select>
+            <label class="lg:col-span-2 flex items-center gap-2 text-xs font-medium cursor-pointer px-2">
+              <input type="checkbox" id="probe-grounding-chk" checked class="rounded border-slate-300 text-sky-600" />
+              <span>Include Live Web Search</span>
+            </label>
+            <button type="button" onclick="runLiveAiProbe(this)" class="lg:col-span-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold cursor-pointer">
+              Run Live Probe
+            </button>
+          </div>
+
+          <div id="probes-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2"></div>
+        </div>
+
+        <!-- Live Technical Website GEO Audit -->
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-lg font-bold">Live Website GEO &amp; Schema Auditor</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Audits <code>llms.txt</code>, <code>robots.txt</code> AI crawlers, JSON-LD <code>Organization</code> + <code>EducationalOccupationalProgram</code>, <code>sameAs</code>, and <code>/accelerator</code> HTTP health.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="audit-url-input" value="https://eupnea.co.uk/" class="w-64 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-mono-code" />
+              <button type="button" onclick="runSiteGeoAudit(this, 'https://eupnea.co.uk/')" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">Audit eupnea.co.uk</button>
+              <button type="button" onclick="runSiteGeoAudit(this, 'https://eupnea-redesign.vercel.app/')" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">Audit Redesign</button>
+              <button type="button" onclick="runSiteGeoAudit(this)" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer">Run Live Audit</button>
+            </div>
+          </div>
+          <div id="site-audits-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Ready-to-Deploy GEO Assets Studio -->
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-lg font-bold">Ready-to-Deploy GEO Technical Fix Kit (Copy or Download)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Production-ready files crafted specifically to make ChatGPT, Claude, Gemini, and Perplexity describe Eupnea &amp; Eupnea Accelerator accurately.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="switchGeoAssetTab('llms_txt')" id="asset-tab-llms_txt" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 text-xs font-semibold cursor-pointer">llms.txt</button>
+              <button type="button" onclick="switchGeoAssetTab('schema_jsonld')" id="asset-tab-schema_jsonld" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Schema.org JSON-LD</button>
+              <button type="button" onclick="switchGeoAssetTab('robots_txt')" id="asset-tab-robots_txt" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">robots.txt</button>
+              <button type="button" onclick="switchGeoAssetTab('wikidata_brief')" id="asset-tab-wikidata_brief" class="asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Wikidata Entity Spec</button>
+              <button type="button" onclick="copyCurrentGeoAsset()" class="px-3 py-1.5 rounded-lg border border-sky-300 dark:border-sky-700 text-sky-700 dark:text-sky-300 text-xs font-semibold cursor-pointer">Copy</button>
+              <a id="download-geo-asset-link" href="/api/ai-visibility/download/llms" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-semibold">Download</a>
+            </div>
+          </div>
+          <pre id="geo-asset-viewer" class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono-code text-[11px] leading-relaxed overflow-x-auto max-h-96 scroll-thin">Loading generated GEO assets...</pre>
+        </div>
+
+        <!-- 6-Agent Solution Roadmap -->
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6">
+          <h2 class="font-display text-lg font-bold mb-3">How AI Agents Continuously Improve Eupnea's AI Description</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+              <div class="font-bold text-sky-600 dark:text-sky-400">1. GEO Probe &amp; Drift Agent</div>
+              <p class="mt-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">Runs recurring buyer/founder prompts across LLM &amp; RAG search engines, tracking medical/Linux collisions and Accelerator recall scores over time.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+              <div class="font-bold text-teal-600 dark:text-teal-400">2. Entity &amp; Schema Guardian</div>
+              <p class="mt-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">Keeps <code>llms.txt</code>, <code>EducationalOccupationalProgram</code> JSON-LD, <code>sameAs</code> graphs (Clutch, F6S, Crunchbase, UNGC), and <code>/accelerator</code> crawlability green.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+              <div class="font-bold text-emerald-600 dark:text-emerald-400">3. Citation &amp; Proof Amplifier</div>
+              <p class="mt-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">Turns Clutch cohort testimonials &amp; Business Survey 2026 findings into press pitches and high-DA contributed articles that AI engines cite.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- ROOM 3: WEB LISTENING & ENGAGEMENT SWARM -->
+      <!-- ============================================================ -->
+      <section id="room-web-listening" class="room-panel hidden space-y-5">
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-lg font-bold">Autonomous Web Listening &amp; Engagement Radar</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Sweeps Google News, Bing News, Hacker News &amp; Open Web; strips medical/Linux collisions; drafts Human-in-the-Loop engagement replies.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="/api/web-mentions/export/csv" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Export CSV</a>
+              <button type="button" onclick="runWebSweep(this)" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer">Run Live Web Sweep</button>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap gap-1.5" id="mention-tabs">
+              <button type="button" onclick="setMentionClassFilter('all')" data-filter="all" class="m-tab px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 text-xs font-semibold cursor-pointer">All (<span id="mc-all">0</span>)</button>
+              <button type="button" onclick="setMentionClassFilter('Brand Mention')" data-filter="Brand Mention" class="m-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Brand Mentions (<span id="mc-brand">0</span>)</button>
+              <button type="button" onclick="setMentionClassFilter('Accelerator Discussion')" data-filter="Accelerator Discussion" class="m-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Accelerator (<span id="mc-accel">0</span>)</button>
+              <button type="button" onclick="setMentionClassFilter('Engagement Opportunity')" data-filter="Engagement Opportunity" class="m-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Opportunities (<span id="mc-opp">0</span>)</button>
+              <button type="button" onclick="setMentionClassFilter('Entity Collision Noise')" data-filter="Entity Collision Noise" class="m-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Collision Noise (<span id="mc-noise">0</span>)</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="mention-sentiment-filter" onchange="loadMentions()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs">
+                <option value="all">All Sentiments</option>
+                <option value="Positive">Positive</option>
+                <option value="Neutral">Neutral</option>
+                <option value="Risk / Correction Needed">Risk / Correction Needed</option>
+              </select>
+              <input type="text" id="mention-search-input" oninput="loadMentions()" placeholder="Search mentions..." class="w-48 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 text-xs" />
+            </div>
+          </div>
+
+          <!-- Mentions List -->
+          <div id="mentions-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Watchlist Keyword Rules -->
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-base font-bold">Monitored Watchlist Queries</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="new-watchlist-kw" placeholder='e.g. "UK startup accelerator" OR "Eupnea"' class="w-64 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 text-xs" />
+              <select id="new-watchlist-cat" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs">
+                <option>Program Brand</option>
+                <option>Corporate Brand</option>
+                <option>Engagement Opportunity</option>
+                <option>Executive Leadership</option>
+              </select>
+              <button type="button" onclick="addWatchlistRule()" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-semibold cursor-pointer">+ Add Keyword</button>
+            </div>
+          </div>
+          <div id="watchlist-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- ROOM 4: HOLISTIC REVIEWS & BEYOND CLUTCH HUB -->
+      <!-- ============================================================ -->
+      <section id="room-reviews" class="room-panel hidden space-y-6">
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-lg font-bold">Holistic Review Ecosystem (Clutch + 9 High-Authority Channels)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Diversify Accelerator participant proof beyond Clutch across Trustpilot, G2, F6S, GoodFirms, Crunchbase, and Google Business Profile.</p>
+            </div>
+            <button type="button" onclick="probeReviewPlatforms(this)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold cursor-pointer">Verify All Platform URLs</button>
+          </div>
+          <div id="review-platforms-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Participant Review Capture & Alumni Router -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <div class="xl:col-span-5 rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base font-bold">Accelerator Review Invite Generator</h3>
+              <a href="/alumni-feedback" target="_blank" class="text-xs font-semibold text-sky-600 dark:text-sky-400 underline">Open Alumni Page ↗</a>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Drafts multi-channel Email, LinkedIn DM, and WhatsApp invites prompting cohort alumni to name "Eupnea Accelerator Program" on rotating review platforms.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <input type="text" id="rc-name" value="Elena Vance" placeholder="Founder Name" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs" />
+              <input type="text" id="rc-startup" value="OrbitalGrid UK" placeholder="Startup Name" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <select id="rc-platform" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs">
+                <option>Clutch + Trustpilot Rotation</option>
+                <option>Clutch.co</option>
+                <option>Trustpilot</option>
+                <option>G2</option>
+                <option>F6S</option>
+                <option>Google Business Profile</option>
+              </select>
+              <button type="button" onclick="generateReviewCampaign(this)" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer">Generate Invite Pack</button>
+            </div>
+            <div id="rc-output" class="hidden space-y-2 pt-2 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div class="font-mono-code text-[10px] uppercase text-slate-400">Email Draft</div>
+                <pre id="rc-email" class="whitespace-pre-wrap font-sans text-xs mt-1"></pre>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div class="font-mono-code text-[10px] uppercase text-slate-400">LinkedIn DM</div>
+                <p id="rc-linkedin" class="mt-1"></p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div class="font-mono-code text-[10px] uppercase text-slate-400">WhatsApp</div>
+                <p id="rc-whatsapp" class="mt-1"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="xl:col-span-7 rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+            <h3 class="font-display text-base font-bold">Verified Testimonials, Public Replies &amp; AI Case Proofs</h3>
+            <div id="reviews-items-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- ROOM 5: FREE & AFFORDABLE PR PLATFORMS -->
+      <!-- ============================================================ -->
+      <section id="room-pr-platforms" class="room-panel hidden space-y-5">
+        <div class="rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-lg font-bold">Free &amp; Affordable PR Platforms for Brand Reputation &amp; AI Authority</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Scored 0–100 by Cost Advantage, Domain Authority, AI Citation Weight, UK Accelerator Relevance &amp; Pitch Ease.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="/api/pr/platforms/export/csv" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Export CSV</a>
+              <button type="button" onclick="openAddPrModal()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">+ Add Platform</button>
+              <button type="button" onclick="discoverPrPlatforms(this)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">Discover More Free PR</button>
+            </div>
+          </div>
+
+          <!-- Discovery topic bar & Filters -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setPrCostFilter('all')" data-cost="all" class="pr-tab px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 text-xs font-semibold cursor-pointer">All (<span id="prc-all">0</span>)</button>
+              <button type="button" onclick="setPrCostFilter('Free (£0)')" data-cost="Free (£0)" class="pr-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Free £0 (<span id="prc-free">0</span>)</button>
+              <button type="button" onclick="setPrCostFilter('Freemium')" data-cost="Freemium" class="pr-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Freemium (<span id="prc-freemium">0</span>)</button>
+              <button type="button" onclick="setPrCostFilter('Affordable')" data-cost="Affordable" class="pr-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">Affordable (<span id="prc-aff">0</span>)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="pr-category-filter" onchange="loadPrPlatforms()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs">
+                <option value="all">All Categories</option>
+                <option>Journalist Pitch / HARO</option>
+                <option>UK &amp; EU Tech Press</option>
+                <option>Contributed Thought Leadership</option>
+                <option>Podcast Guesting</option>
+                <option>Free &amp; Affordable PR Wire</option>
+              </select>
+              <select id="pr-status-filter" onchange="loadPrPlatforms()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs">
+                <option value="all">All Statuses</option>
+                <option>Shortlisted</option>
+                <option>Discovered</option>
+                <option>Pitched</option>
+                <option>Published</option>
+              </select>
+              <input type="text" id="pr-search-input" oninput="loadPrPlatforms()" placeholder="Search PR outlets..." class="w-48 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 text-xs" />
+            </div>
+          </div>
+
+          <!-- PR Platforms Table -->
+          <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-900/90 text-slate-500 dark:text-slate-400 font-mono-code text-[10px] uppercase">
+                <tr>
+                  <th class="px-4 py-3">Platform</th>
+                  <th class="px-3 py-3">Category</th>
+                  <th class="px-3 py-3">Cost</th>
+                  <th class="px-3 py-3">Score</th>
+                  <th class="px-3 py-3">DA / AI Wt</th>
+                  <th class="px-3 py-3">Intake &amp; Status</th>
+                  <th class="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="pr-table-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER: MENTION REPLY / PR PITCH STUDIO -->
+  <div id="studio-drawer" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex justify-end">
+    <div class="w-full max-w-2xl bg-white dark:bg-[#0D1424] h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <div id="drawer-kicker" class="font-mono-code text-[10px] uppercase tracking-wider text-sky-600 dark:text-sky-400">Studio</div>
+          <h3 id="drawer-title" class="font-display text-lg font-bold">Detail</h3>
+        </div>
+        <button type="button" onclick="closeDrawer()" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer">Close</button>
+      </div>
+      <div id="drawer-body" class="p-6 overflow-y-auto space-y-4 flex-1 text-xs scroll-thin"></div>
+    </div>
+  </div>
+
+  <!-- ADD PR PLATFORM MODAL -->
+  <div id="add-pr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold">Add Free / Affordable PR Platform</h3>
+        <button type="button" onclick="document.getElementById('add-pr-modal').classList.add('hidden')" class="text-xs font-semibold text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <input id="apr-name" placeholder="Platform Name (e.g. CityAM)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2" />
+        <input id="apr-domain" placeholder="Domain (e.g. cityam.com)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2" />
+        <input id="apr-url" placeholder="Submission / Pitch URL (https://...)" class="col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2" />
+        <select id="apr-cat" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2">
+          <option>UK &amp; EU Tech Press</option>
+          <option>Journalist Pitch / HARO</option>
+          <option>Contributed Thought Leadership</option>
+          <option>Podcast Guesting</option>
+          <option>Free &amp; Affordable PR Wire</option>
+        </select>
+        <select id="apr-cost" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2">
+          <option>Free (£0)</option>
+          <option>Freemium</option>
+          <option>Affordable (&lt;£150)</option>
+        </select>
+        <textarea id="apr-notes" rows="2" placeholder="Why valuable for Eupnea Accelerator PR..." class="col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2"></textarea>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById('add-pr-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">Cancel</button>
+        <button type="button" onclick="submitNewPrPlatform()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer">Save &amp; Verify Live</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+let CURRENT_GEO_ASSETS = {};
+let CURRENT_ASSET_TAB = 'llms_txt';
+let MENTION_CLASS_FILTER = 'all';
+let PR_COST_FILTER = 'all';
+let AUTO_MONITOR_STATE = false;
+let MENTIONS_CACHE = [];
+let PR_CACHE = [];
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast-banner');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 4200);
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.classList.toggle('dark');
+  document.getElementById('theme-icon').textContent = isDark ? 'Light' : 'Dark';
+  localStorage.setItem('eupnea_brand_theme', isDark ? 'dark' : 'light');
+}
+
+(function initTheme(){
+  if (localStorage.getItem('eupnea_brand_theme') === 'dark') {
+    document.documentElement.classList.add('dark');
+    document.getElementById('theme-icon').textContent = 'Light';
+  }
+})();
+
+const ROOM_TITLES = {
+  'overview': 'Executive Overview — Holistic Brand Reputation',
+  'ai-visibility': 'AI Visibility & GEO Lab — Improve How AI Tools Describe Eupnea',
+  'web-listening': 'Autonomous Web Listening & Engagement Swarm',
+  'reviews': 'Holistic Reviews & Reputation Hub (Clutch & Beyond)',
+  'pr-platforms': 'Free & Affordable PR Platforms & Pitch Studio',
+};
+
+function switchRoom(room) {
+  document.querySelectorAll('.room-panel').forEach(p => p.classList.add('hidden'));
+  document.getElementById('room-' + room).classList.remove('hidden');
+  document.getElementById('room-heading').textContent = ROOM_TITLES[room] || room;
+
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 cursor-pointer';
+  });
+  const activeBtn = document.getElementById('nav-' + room);
+  activeBtn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 font-semibold cursor-pointer';
+
+  if (room === 'ai-visibility') { loadProbes(); loadSiteAudits(); loadGeoAssets(); }
+  if (room === 'web-listening') { loadMentions(); loadWatchlist(); }
+  if (room === 'reviews') { loadReviewsHub(); }
+  if (room === 'pr-platforms') { loadPrPlatforms(); }
+}
+
+async function apiJson(url, opts = {}) {
+  const r = await fetch(url, { headers: {'Content-Type': 'application/json'}, ...opts });
+  if (!r.ok) {
+    const t = await r.text();
+    throw new Error(t || ('HTTP ' + r.status));
+  }
+  return r.json();
+}
+
+async function loadOverview() {
+  try {
+    const data = await apiJson('/api/overview');
+    document.getElementById('ov-holistic-score').textContent = data.holistic_reputation_index;
+    document.getElementById('nav-score-pill').textContent = data.holistic_reputation_index + '/100';
+
+    const p = data.pillars || {};
+    [['ai', p.ai_visibility], ['web', p.web_engagement], ['reviews', p.review_ecosystem], ['pr', p.pr_authority]].forEach(([k, v]) => {
+      document.getElementById('pillar-' + k).textContent = v + '/100';
+      document.getElementById('bar-' + k).style.width = v + '%';
+    });
+
+    const c = data.counts || {};
+    document.getElementById('badge-probes').textContent = c.ai_probes ?? 0;
+    document.getElementById('badge-mentions').textContent = c.real_mentions ?? 0;
+    document.getElementById('badge-reviews').textContent = c.review_platforms ?? 0;
+    document.getElementById('badge-pr').textContent = c.pr_platforms ?? 0;
+    document.getElementById('ov-web-stats').textContent = `${c.real_mentions} brand/opp hits (${c.collision_noise} collisions filtered)`;
+    document.getElementById('ov-pr-stats').textContent = `${c.pr_free_count} Free (£0) of ${c.pr_platforms} total`;
+
+    const modelText = data.gemini_configured ? 'Gemini 4 Hydrogen (Live)' : 'Deterministic Fallback';
+    const storeText = data.storage?.engine === 'postgresql' ? 'PostgreSQL' : 'SQLite';
+    document.getElementById('engine-status-pill').textContent = `${modelText} · ${storeText}`;
+
+    AUTO_MONITOR_STATE = !!data.auto_monitor_enabled;
+    const tBtn = document.getElementById('ov-monitor-toggle');
+    tBtn.textContent = AUTO_MONITOR_STATE ? 'ACTIVE' : 'OFF';
+    tBtn.className = AUTO_MONITOR_STATE
+      ? 'px-2.5 py-1 rounded-lg bg-teal-600 text-white font-mono-code text-[11px] cursor-pointer'
+      : 'px-2.5 py-1 rounded-lg bg-slate-700 text-slate-200 font-mono-code text-[11px] cursor-pointer';
+    document.getElementById('ov-monitor-interval').value = String(data.monitor_interval_minutes || 360);
+
+    const runsEl = document.getElementById('ov-runs-list');
+    runsEl.innerHTML = (data.recent_runs || []).map(r => `
+      <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+        <div>
+          <span class="font-semibold text-sky-700 dark:text-sky-300">${esc(r.agent_name)}</span>
+          <span class="text-slate-400 mx-1.5">·</span>
+          <span class="text-slate-700 dark:text-slate-300">${esc(r.summary)}</span>
+        </div>
+        <span class="font-mono-code text-[10px] text-slate-400">${esc(r.created_at)} (${r.duration_ms}ms)</span>
+      </div>
+    `).join('');
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+async function toggleAutoMonitor() {
+  const next = !AUTO_MONITOR_STATE;
+  const interval = parseInt(document.getElementById('ov-monitor-interval').value || '360', 10);
+  await apiJson('/api/monitor/settings', {
+    method: 'POST',
+    body: JSON.stringify({ auto_monitor_enabled: next, monitor_interval_minutes: interval })
+  });
+  showToast(next ? 'Background Autonomous Monitor Activated' : 'Background Monitor Paused');
+  loadOverview();
+}
+
+async function runFullSweep(btn) {
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Running Full Sweep...';
+  try {
+    const res = await apiJson('/api/sweep/full', { method: 'POST' });
+    showToast('Full Sweep Complete!');
+    await loadOverview();
+  } catch (e) { showToast('Sweep error: ' + e.message); }
+  finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+// --- ROOM 2: AI VISIBILITY & GEO ---
+function setProbePreset(prompt, cat, grounded) {
+  document.getElementById('probe-prompt-input').value = prompt;
+  document.getElementById('probe-category-input').value = cat;
+  document.getElementById('probe-grounding-chk').checked = grounded;
+}
+
+async function runLiveAiProbe(btn) {
+  const prompt = document.getElementById('probe-prompt-input').value.trim();
+  const category = document.getElementById('probe-category-input').value;
+  const grounded = document.getElementById('probe-grounding-chk').checked;
+  if (!prompt) return;
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Probing AI...';
+  try {
+    const res = await apiJson('/api/ai-visibility/probe', {
+      method: 'POST',
+      body: JSON.stringify({ prompt, category, include_web_grounding: grounded })
+    });
+    showToast(`Probe complete — GEO Score ${res.geo_score}/100`);
+    await Promise.all([loadProbes(), loadOverview()]);
+  } catch (e) { showToast('Probe error: ' + e.message); }
+  finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+async function loadProbes() {
+  const data = await apiJson('/api/ai-visibility/probes');
+  const el = document.getElementById('probes-list');
+  el.innerHTML = (data.probes || []).map(p => {
+    const badgeColor = p.geo_score >= 70 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+      : (p.geo_score >= 40 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300');
+    return `
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-slate-900/50 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="font-mono-code text-[10px] uppercase text-sky-600 dark:text-sky-400">${esc(p.category)} · ${esc(p.engine_mode)}</span>
+            <h4 class="font-semibold text-sm mt-0.5">"${esc(p.prompt)}"</h4>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg font-mono-code text-xs font-bold shrink-0 ${badgeColor}">${p.geo_score}/100</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 text-[10px] font-mono-code text-center">
+          <div class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">Entity: <b>${p.entity_clarity_score}</b></div>
+          <div class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">Accel: <b>${p.accelerator_accuracy_score}</b></div>
+          <div class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">Disambig: <b>${p.disambiguation_score}</b></div>
+          <div class="p-1.5 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">Cite: <b>${p.citation_authority_score}</b></div>
+        </div>
+        <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          ${esc(p.raw_response)}
+        </div>
+        <div class="space-y-1 text-[11px]">
+          ${(p.gaps || []).map(g => `<div class="text-rose-700 dark:text-rose-300">• <b>Gap:</b> ${esc(g)}</div>`).join('')}
+          ${(p.recommendations || []).map(r => `<div class="text-teal-700 dark:text-teal-300">→ <b>Fix:</b> ${esc(r)}</div>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function runSiteGeoAudit(btn, presetUrl = null) {
+  if (presetUrl) document.getElementById('audit-url-input').value = presetUrl;
+  const target_url = document.getElementById('audit-url-input').value.trim();
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Auditing...';
+  try {
+    const res = await apiJson('/api/ai-visibility/audit', {
+      method: 'POST',
+      body: JSON.stringify({ target_url })
+    });
+    if (res.generated_assets) {
+      CURRENT_GEO_ASSETS = res.generated_assets;
+      renderCurrentGeoAsset();
+    }
+    showToast(`Audited ${target_url} — Score ${res.overall_geo_score}/100`);
+    await Promise.all([loadSiteAudits(), loadOverview()]);
+  } catch (e) { showToast('Audit error: ' + e.message); }
+  finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+async function loadSiteAudits() {
+  const data = await apiJson('/api/ai-visibility/audits');
+  const el = document.getElementById('site-audits-list');
+  el.innerHTML = (data.audits || []).slice(0, 4).map(a => `
+    <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-slate-900/50 space-y-2.5 text-xs">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="font-mono-code text-sm font-bold text-sky-700 dark:text-sky-300">${esc(a.target_url)}</div>
+          <div class="text-[11px] text-slate-500">Audited ${esc(a.audited_at)} · Home HTTP ${a.http_status}</div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg font-mono-code font-bold bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950">${a.overall_geo_score}/100</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] font-mono-code">
+        <div class="p-2 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">/accelerator: <b class="${a.accelerator_page_status === 200 ? 'text-emerald-600' : 'text-rose-600'}">HTTP ${a.accelerator_page_status}</b></div>
+        <div class="p-2 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">llms.txt Accel: <b class="${a.llms_accelerator_mentions > 0 ? 'text-emerald-600' : 'text-rose-600'}">${a.llms_accelerator_mentions} hits</b></div>
+        <div class="p-2 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">JSON-LD sameAs: <b class="${a.has_sameas_links ? 'text-emerald-600' : 'text-rose-600'}">${a.has_sameas_links ? 'YES' : 'MISSING'}</b></div>
+      </div>
+      <div class="space-y-1 text-[11px]">
+        ${(a.findings || []).map(f => `<div class="${f.startsWith('PASS') ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">• ${esc(f)}</div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+async function loadGeoAssets() {
+  CURRENT_GEO_ASSETS = await apiJson('/api/ai-visibility/assets');
+  renderCurrentGeoAsset();
+}
+
+function switchGeoAssetTab(tab) {
+  CURRENT_ASSET_TAB = tab;
+  document.querySelectorAll('.asset-tab').forEach(b => b.className = 'asset-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer');
+  document.getElementById('asset-tab-' + tab).className = 'asset-tab px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 text-xs font-semibold cursor-pointer';
+  const dlMap = { llms_txt: 'llms', schema_jsonld: 'schema', robots_txt: 'robots', wikidata_brief: 'wikidata' };
+  document.getElementById('download-geo-asset-link').href = '/api/ai-visibility/download/' + dlMap[tab];
+  renderCurrentGeoAsset();
+}
+
+function renderCurrentGeoAsset() {
+  document.getElementById('geo-asset-viewer').textContent = CURRENT_GEO_ASSETS[CURRENT_ASSET_TAB] || 'Loading...';
+}
+
+function copyCurrentGeoAsset() {
+  navigator.clipboard.writeText(CURRENT_GEO_ASSETS[CURRENT_ASSET_TAB] || '');
+  showToast('Copied GEO asset to clipboard!');
+}
+
+// --- ROOM 3: WEB LISTENING ---
+function setMentionClassFilter(val) {
+  MENTION_CLASS_FILTER = val;
+  document.querySelectorAll('.m-tab').forEach(b => {
+    const active = b.dataset.filter === val;
+    b.className = active
+      ? 'm-tab px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 text-xs font-semibold cursor-pointer'
+      : 'm-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer';
+  });
+  loadMentions();
+}
+
+async function runWebSweep(btn) {
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Sweeping Web...';
+  try {
+    const res = await apiJson('/api/web-mentions/sweep', { method: 'POST', body: JSON.stringify({}) });
+    showToast(res.summary);
+    await Promise.all([loadMentions(), loadWatchlist(), loadOverview()]);
+  } catch (e) { showToast('Sweep error: ' + e.message); }
+  finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+async function loadMentions() {
+  const sent = document.getElementById('mention-sentiment-filter').value;
+  const q = document.getElementById('mention-search-input').value;
+  const params = new URLSearchParams({ classification: MENTION_CLASS_FILTER, sentiment: sent, q });
+  const data = await apiJson('/api/web-mentions?' + params.toString());
+  MENTIONS_CACHE = data.mentions || [];
+
+  const c = data.counts || {};
+  document.getElementById('mc-all').textContent = c.all ?? 0;
+  document.getElementById('mc-brand').textContent = c['Brand Mention'] ?? 0;
+  document.getElementById('mc-accel').textContent = c['Accelerator Discussion'] ?? 0;
+  document.getElementById('mc-opp').textContent = c['Engagement Opportunity'] ?? 0;
+  document.getElementById('mc-noise').textContent = c['Entity Collision Noise'] ?? 0;
+
+  const listEl = document.getElementById('mentions-list');
+  if (!MENTIONS_CACHE.length) {
+    listEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">No mentions match these filters.</div>';
+    return;
+  }
+  listEl.innerHTML = MENTIONS_CACHE.map(m => {
+    const sentCls = m.sentiment === 'Positive' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+      : (m.sentiment.includes('Risk') ? 'bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300');
+    return `
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/50 dark:bg-slate-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1 max-w-4xl">
+          <div class="flex flex-wrap items-center gap-2 text-[11px]">
+            <span class="font-mono-code font-bold text-sky-700 dark:text-sky-300">${esc(m.source_platform)}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-medium">${esc(m.classification)}</span>
+            <span class="px-2 py-0.5 rounded font-semibold ${sentCls}">${esc(m.sentiment)}</span>
+            <span class="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono-code">${esc(m.status)}</span>
+            <span class="font-mono-code text-slate-400">Rel ${m.relevance_score}/100</span>
+          </div>
+          <a href="${esc(m.url)}" target="_blank" class="block font-semibold text-sm hover:text-sky-600 dark:hover:text-sky-400">${esc(m.title)} ↗</a>
+          <p class="text-xs text-slate-600 dark:text-slate-300">${esc(m.snippet)}</p>
+          ${m.draft_reply ? `<div class="mt-2 p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-teal-200 dark:border-teal-900 text-[11px]"><b class="text-teal-700 dark:text-teal-300">Staged Reply:</b> ${esc(m.draft_reply)}</div>` : ''}
+        </div>
+        <div class="flex sm:flex-col gap-2 shrink-0">
+          <button type="button" onclick="openMentionDrawer(${m.id})" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-semibold cursor-pointer">Draft / Engage</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openMentionDrawer(id) {
+  const m = MENTIONS_CACHE.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('drawer-kicker').textContent = `${m.source_platform} · ${m.classification}`;
+  document.getElementById('drawer-title').textContent = m.title;
+  document.getElementById('drawer-body').innerHTML = `
+    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+      <div><b>URL:</b> <a href="${esc(m.url)}" target="_blank" class="text-sky-600 underline break-all">${esc(m.url)}</a></div>
+      <div><b>Snippet:</b> ${esc(m.snippet)}</div>
+      <div class="text-teal-700 dark:text-teal-300"><b>AI Rationale:</b> ${esc(m.ai_rationale)}</div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="dr-tone" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs">
+        <option>Consultative &amp; Value-First</option>
+        <option>Executive Thought Leadership</option>
+        <option>Warm Alumni Appreciation</option>
+        <option>Factual Entity Clarification</option>
+      </select>
+      <button type="button" onclick="generateMentionReply(${m.id}, this)" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-semibold cursor-pointer">AI Draft Reply (Gemini 4 Hydrogen)</button>
+    </div>
+    <div class="space-y-2">
+      <label class="font-semibold block">Human-in-the-Loop Approval Draft</label>
+      <textarea id="dr-reply-box" rows="6" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-xs">${esc(m.draft_reply || '')}</textarea>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="saveMentionState(${m.id}, 'Approved')" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white font-semibold cursor-pointer">Approve Reply</button>
+        <button type="button" onclick="saveMentionState(${m.id}, 'Published / Engaged')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-semibold cursor-pointer">Mark Engaged / Published</button>
+        <button type="button" onclick="saveMentionState(${m.id}, 'Noise Archived')" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold cursor-pointer">Archive Noise</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('studio-drawer').classList.remove('hidden');
+}
+
+async function generateMentionReply(id, btn) {
+  const tone = document.getElementById('dr-tone').value;
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Drafting...';
+  try {
+    const res = await apiJson(`/api/web-mentions/${id}/draft-reply`, { method: 'POST', body: JSON.stringify({ tone }) });
+    document.getElementById('dr-reply-box').value = res.draft_reply;
+    showToast('Engagement reply drafted!');
+    loadMentions();
+  } catch (e) { showToast('Draft error: ' + e.message); }
+  finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+async function saveMentionState(id, status) {
+  const draft_reply = document.getElementById('dr-reply-box').value;
+  await apiJson(`/api/web-mentions/${id}`, { method: 'PATCH', body: JSON.stringify({ status, draft_reply }) });
+  showToast('Mention updated to ' + status);
+  closeDrawer();
+  await Promise.all([loadMentions(), loadOverview()]);
+}
+
+function closeDrawer() {
+  document.getElementById('studio-drawer').classList.add('hidden');
+}
+
+async function loadWatchlist() {
+  const data = await apiJson('/api/watchlist');
+  document.getElementById('watchlist-grid').innerHTML = (data.rules || []).map(w => `
+    <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="font-mono-code font-semibold truncate">${esc(w.keyword)}</div>
+        <div class="text-[10px] text-slate-400">${esc(w.category)} · Every ${w.check_interval_hours}h</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="toggleWatchlist(${w.id})" class="px-2 py-0.5 rounded font-mono-code text-[10px] ${w.active ? 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300' : 'bg-slate-200 text-slate-500'} cursor-pointer">${w.active ? 'ON' : 'OFF'}</button>
+        <button type="button" onclick="deleteWatchlist(${w.id})" class="text-rose-500 hover:text-rose-700 px-1 cursor-pointer">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function addWatchlistRule() {
+  const keyword = document.getElementById('new-watchlist-kw').value.trim();
+  const category = document.getElementById('new-watchlist-cat').value;
+  if (!keyword) return;
+  await apiJson('/api/watchlist', { method: 'POST', body: JSON.stringify({ keyword, category }) });
+  document.getElementById('new-watchlist-kw').value = '';
+  showToast('Watchlist query added');
+  loadWatchlist();
+}
+
+async function toggleWatchlist(id) { await apiJson(`/api/watchlist/${id}/toggle`, { method: 'PATCH' }); loadWatchlist(); }
+async function deleteWatchlist(id) { await apiJson(`/api/watchlist/${id}`, { method: 'DELETE' }); loadWatchlist(); }
+
+// --- ROOM 4: REVIEWS HUB ---
+async function loadReviewsHub() {
+  const data = await apiJson('/api/reviews/platforms');
+  document.getElementById('review-platforms-grid').innerHTML = (data.platforms || []).map(rp => {
+    const tierCls = rp.priority_tier === 'Critical' ? 'bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300';
+    return `
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/60 dark:bg-slate-900/40 space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <a href="${esc(rp.profile_url)}" target="_blank" class="font-display font-bold text-sm hover:text-sky-600">${esc(rp.platform_name)} ↗</a>
+          <span class="px-2 py-0.5 rounded font-mono-code text-[10px] font-semibold ${tierCls}">${esc(rp.priority_tier)}</span>
+        </div>
+        <div class="text-[11px] font-medium text-amber-700 dark:text-amber-300">${esc(rp.profile_status)}</div>
+        <div class="flex gap-2 font-mono-code text-[10px] text-slate-500">
+          <span>DA ${rp.da_score}</span><span>·</span><span>AI Wt ${rp.ai_citation_weight}</span><span>·</span><span>HTTP ${rp.live_http_status || '--'}</span>
+        </div>
+        <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${esc(rp.notes)}</p>
+      </div>`;
+  }).join('');
+
+  document.getElementById('reviews-items-list').innerHTML = (data.reviews || []).map(rv => `
+    <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/50 dark:bg-slate-900/40 space-y-2 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-bold text-sky-700 dark:text-sky-300">${esc(rv.platform_name)}</span>
+          <span class="mx-1 text-slate-400">·</span>
+          <span class="font-semibold">${esc(rv.reviewer_name)}</span>
+          <span class="text-slate-400">(${esc(rv.company_sector)})</span>
+        </div>
+        <span class="font-mono-code font-bold text-amber-600">★ ${rv.rating}/5</span>
+      </div>
+      <blockquote class="italic text-slate-700 dark:text-slate-200 border-l-2 border-teal-500 pl-3">"${esc(rv.quote_text)}"</blockquote>
+      ${rv.response_draft ? `<div class="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px]"><b>Public Reply Draft:</b> ${esc(rv.response_draft)}</div>` : ''}
+      ${rv.case_study_draft ? `<div class="p-2.5 rounded-lg bg-teal-50/60 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900 text-[11px]"><b>AI Case Proof:</b> ${esc(rv.case_study_draft)}</div>` : ''}
+      <button type="button" onclick="enrichReview(${rv.id}, this)" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-[11px] font-semibold cursor-pointer">AI Draft Reply + Case Proof</button>
+    </div>
+  `).join('');
+}
+
+async function probeReviewPlatforms(btn) {
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Checking URLs...';
+  try {
+    const res = await apiJson('/api/reviews/platforms/probe', { method: 'POST' });
+    showToast(`Verified ${res.checked} review platforms`);
+    loadReviewsHub();
+  } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+async function generateReviewCampaign(btn) {
+  const participant_name = document.getElementById('rc-name').value.trim();
+  const startup_name = document.getElementById('rc-startup').value.trim();
+  const target_platform = document.getElementById('rc-platform').value;
+  if (!participant_name || !startup_name) return;
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Generating...';
+  try {
+    const res = await apiJson('/api/reviews/capture-campaign', {
+      method: 'POST',
+      body: JSON.stringify({ participant_name, startup_name, target_platform })
+    });
+    document.getElementById('rc-email').textContent = `Subject: ${res.email_subject}\n\n${res.email_body}`;
+    document.getElementById('rc-linkedin').textContent = res.linkedin_dm;
+    document.getElementById('rc-whatsapp').textContent = res.whatsapp_msg;
+    document.getElementById('rc-output').classList.remove('hidden');
+    showToast('Review capture pack ready!');
+  } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+async function enrichReview(id, btn) {
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Drafting...';
+  try {
+    await apiJson(`/api/reviews/items/${id}/enrich`, { method: 'POST' });
+    showToast('Generated reply & AI case proof!');
+    loadReviewsHub();
+  } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+// --- ROOM 5: PR PLATFORMS ---
+function setPrCostFilter(val) {
+  PR_COST_FILTER = val;
+  document.querySelectorAll('.pr-tab').forEach(b => {
+    const active = b.dataset.cost === val;
+    b.className = active
+      ? 'pr-tab px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 text-xs font-semibold cursor-pointer'
+      : 'pr-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer';
+  });
+  loadPrPlatforms();
+}
+
+async function loadPrPlatforms() {
+  const category = document.getElementById('pr-category-filter').value;
+  const status = document.getElementById('pr-status-filter').value;
+  const q = document.getElementById('pr-search-input').value;
+  const params = new URLSearchParams({ cost_tier: PR_COST_FILTER, category, status, q });
+  const data = await apiJson('/api/pr/platforms?' + params.toString());
+  PR_CACHE = data.platforms || [];
+
+  const c = data.counts || {};
+  document.getElementById('prc-all').textContent = c.all ?? 0;
+  document.getElementById('prc-free').textContent = c.Free ?? 0;
+  document.getElementById('prc-freemium').textContent = c.Freemium ?? 0;
+  document.getElementById('prc-aff').textContent = c.Affordable ?? 0;
+
+  const tbody = document.getElementById('pr-table-body');
+  tbody.innerHTML = PR_CACHE.map(p => {
+    const costCls = p.cost_tier.includes('Free (£0)') ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+      : (p.cost_tier === 'Freemium' ? 'bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300' : 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300');
+    return `
+      <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-900/50">
+        <td class="px-4 py-3">
+          <a href="${esc(p.submit_url)}" target="_blank" class="font-bold text-sky-700 dark:text-sky-300 hover:underline">${esc(p.name)} ↗</a>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 max-w-xs">${esc(p.pricing_notes)}</div>
+        </td>
+        <td class="px-3 py-3 text-slate-600 dark:text-slate-300">${esc(p.category)}</td>
+        <td class="px-3 py-3"><span class="px-2 py-0.5 rounded font-mono-code text-[10px] font-semibold ${costCls}">${esc(p.cost_tier)}</span></td>
+        <td class="px-3 py-3 font-mono-code font-bold text-sm">${p.composite_score}</td>
+        <td class="px-3 py-3 font-mono-code text-[11px] text-slate-500">DA ${p.domain_authority} / AI ${p.ai_citation_weight}</td>
+        <td class="px-3 py-3">
+          <div class="font-medium">${esc(p.status)}</div>
+          <div class="text-[10px] text-slate-400">${esc(p.intake_status)} (HTTP ${p.live_http_status || '--'})</div>
+        </td>
+        <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+          <button type="button" onclick="verifyPrRow(${p.id}, this)" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-[11px] font-semibold cursor-pointer">Verify</button>
+          <button type="button" onclick="openPrDrawer(${p.id})" class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-[11px] font-semibold cursor-pointer">Pitch Studio</button>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+async function verifyPrRow(id, btn) {
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = '...';
+  try {
+    const res = await apiJson(`/api/pr/platforms/${id}/verify`, { method: 'POST' });
+    showToast(`${res.name}: HTTP ${res.live_http_status} · ${res.intake_status}`);
+    loadPrPlatforms();
+  } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+async function discoverPrPlatforms(btn) {
+  const topic = prompt('Enter UK/EU PR discovery topic (e.g., "UK startup accelerator media", "B2B consulting podcasts"):', 'UK startup accelerator & market entry press');
+  if (!topic) return;
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Discovering...';
+  try {
+    const res = await apiJson('/api/pr/platforms/discover', { method: 'POST', body: JSON.stringify({ search_topic: topic }) });
+    showToast(`Discovered & live-verified ${res.added_count} new PR platform(s)!`);
+    await Promise.all([loadPrPlatforms(), loadOverview()]);
+  } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+function openAddPrModal() { document.getElementById('add-pr-modal').classList.remove('hidden'); }
+
+async function submitNewPrPlatform() {
+  const payload = {
+    name: document.getElementById('apr-name').value.trim(),
+    domain: document.getElementById('apr-domain').value.trim(),
+    submit_url: document.getElementById('apr-url').value.trim(),
+    category: document.getElementById('apr-cat').value,
+    cost_tier: document.getElementById('apr-cost').value,
+    notes: document.getElementById('apr-notes').value.trim(),
+  };
+  if (!payload.name || !payload.submit_url) return;
+  await apiJson('/api/pr/platforms', { method: 'POST', body: JSON.stringify(payload) });
+  document.getElementById('add-pr-modal').classList.add('hidden');
+  showToast('Added & live-verified new PR platform!');
+  await Promise.all([loadPrPlatforms(), loadOverview()]);
+}
+
+function openPrDrawer(id) {
+  const p = PR_CACHE.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('drawer-kicker').textContent = `${p.category} · ${p.cost_tier} · Score ${p.composite_score}/100`;
+  document.getElementById('drawer-title').textContent = `PR Pitch Studio — ${p.name}`;
+  document.getElementById('drawer-body').innerHTML = `
+    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+      <div><b>Submit URL:</b> <a href="${esc(p.submit_url)}" target="_blank" class="text-sky-600 underline">${esc(p.submit_url)}</a></div>
+      <div><b>Pricing:</b> ${esc(p.pricing_notes)}</div>
+      <div><b>Editorial Strategy:</b> ${esc(p.notes)}</div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <select id="pr-angle" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs">
+        <option>Eupnea Accelerator: 8-Week Zero-Fee UK Market Entry for Foreign Startups</option>
+        <option>Eupnea Business Survey 2026: UK Growth &amp; AI Workforce Findings</option>
+        <option>Why International Startups Fail UK Expansion (And How Structured Advisory Fixes It)</option>
+        <option>UN Global Compact &amp; Responsible SME Scaling in the UK</option>
+      </select>
+      <select id="pr-format" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs">
+        <option value="journalist_pitch">Journalist Email Pitch (150 words)</option>
+        <option value="press_release">AP-Style Press Release (350 words)</option>
+        <option value="podcast_pitch">Podcast Guest Pitch (3 Topic Hooks)</option>
+      </select>
+    </div>
+    <button type="button" onclick="generatePrPitch(${p.id}, this)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Generate Tailored PR Draft (Gemini 4 Hydrogen)</button>
+    <textarea id="pr-pitch-box" rows="11" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 font-sans text-xs">${esc(p.generated_pitch || '')}</textarea>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" onclick="copyPrPitch()" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold cursor-pointer">Copy Draft</button>
+      <button type="button" onclick="savePrStatus(${p.id}, 'Pitched')" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white font-semibold cursor-pointer">Mark Pitched</button>
+      <button type="button" onclick="savePrStatus(${p.id}, 'Published')" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white font-semibold cursor-pointer">Mark Published</button>
+    </div>
+  `;
+  document.getElementById('studio-drawer').classList.remove('hidden');
+}
+
+async function generatePrPitch(id, btn) {
+  const campaign_angle = document.getElementById('pr-angle').value;
+  const format_type = document.getElementById('pr-format').value;
+  const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Generating Draft...';
+  try {
+    const res = await apiJson(`/api/pr/platforms/${id}/pitch`, {
+      method: 'POST',
+      body: JSON.stringify({ campaign_angle, format_type })
+    });
+    document.getElementById('pr-pitch-box').value = res.generated_pitch;
+    showToast('PR pitch generated!');
+    loadPrPlatforms();
+  } finally { btn.disabled = false; btn.textContent = orig; }
+}
+
+function copyPrPitch() {
+  navigator.clipboard.writeText(document.getElementById('pr-pitch-box').value || '');
+  showToast('PR draft copied to clipboard!');
+}
+
+async function savePrStatus(id, status) {
+  const generated_pitch = document.getElementById('pr-pitch-box').value;
+  await apiJson(`/api/pr/platforms/${id}`, { method: 'PATCH', body: JSON.stringify({ status, generated_pitch }) });
+  showToast('PR status updated to ' + status);
+  closeDrawer();
+  await Promise.all([loadPrPlatforms(), loadOverview()]);
+}
+
+loadOverview();
+</script>
+</body>
+</html>
